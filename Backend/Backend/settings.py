@@ -39,9 +39,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'rest_framework',         
+    'rest_framework',
     'rest_framework.authtoken',
-    'corsheaders',          
+    'corsheaders',
     'api',
 ]
 
@@ -82,7 +82,7 @@ WSGI_APPLICATION = 'Backend.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'workvibe_db',      
+        'NAME': 'workvibe_db',
         'USER': 'root',
         'PASSWORD': '',
         'HOST': '127.0.0.1',
@@ -105,7 +105,7 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
     },
     {
-        'Name': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
 
@@ -129,15 +129,26 @@ STATIC_URL = 'static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 
-# CORS Settings
+# CORS & CSRF Settings
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
     "https://workvibe-frontend-kwtr.vercel.app",
-    "https://workvibe-frontend-kwtr-308xminez-the6.vercel.app", 
+    "https://workvibe-frontend-kwtr-308xminez-the6.vercel.app",
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+    "https://workvibe-frontend-kwtr.vercel.app",
+    "https://workvibe-frontend-kwtr-308xminez-the6.vercel.app",
 ]
 
 # Automatically allow any Vercel preview/deployment subdomains matching your project
@@ -159,8 +170,8 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 465
 EMAIL_USE_SSL = True
 EMAIL_USE_TLS = False
-EMAIL_HOST_USER = 'gangotiasahil@gmail.com'  
-EMAIL_HOST_PASSWORD = 'ocbwvcmaqybpimkk'     
+EMAIL_HOST_USER = 'gangotiasahil@gmail.com'
+EMAIL_HOST_PASSWORD = 'ocbwvcmaqybpimkk'
 DEFAULT_FROM_EMAIL = 'gangotiasahil@gmail.com'
 
 # MySQL Compatibility Fix for newer Django versions
